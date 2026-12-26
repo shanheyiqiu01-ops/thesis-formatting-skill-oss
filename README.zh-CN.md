@@ -4,6 +4,16 @@
 
 thesis-formatting-skill 由可在支持 Skills 的 AI 工具中使用的论文工作流，以及本地 Python 命令行工具组成。目标是帮助科研人员保护公式、图表、交叉引用和文稿内容，减少投稿前结构错误。不是一键论文写作器，也不保证科学正确性或期刊录用。
 
+## Codex 一键安装
+
+在目标项目目录运行（需要 Node.js/npm）：
+
+```bash
+npx skills add shanheyiqiu01-ops/thesis-formatting-skill-oss --skill thesis-formatting-skill --project --agent codex
+```
+
+确认安装范围和所选 Skill；该命令会安装至项目的 `.agents/skills/thesis-formatting-skill`，不会覆盖全局版本。运行脚本前按 Skill 内的 `requirements.txt` 安装 Python 依赖，再开启新的 Codex 会话，输入 `$thesis-formatting-skill` 调用。项目级安装、合成示例与7项 Python 单元测试已在独立环境验证；Agent 自动触发尚未做端到端评测。
+
 ## 安装与使用
 
 Python 3.10+；结构审计和前后对比不依赖 Word。

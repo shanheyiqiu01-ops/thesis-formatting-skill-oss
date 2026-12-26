@@ -14,6 +14,16 @@ thesis-formatting-skill combines a Codex-compatible skill with a local Python CL
 
 [完整中文使用说明](README.zh-CN.md)
 
+## One-command Codex installation
+
+From your project directory (requires Node.js/npm):
+
+```bash
+npx skills add shanheyiqiu01-ops/thesis-formatting-skill-oss --skill thesis-formatting-skill --project --agent codex
+```
+
+Review the selected skill and installation scope. The command installs into the project's `.agents/skills/thesis-formatting-skill`; it does not replace your global copy. Install the Python dependencies from the skill's `requirements.txt` before running its scripts. Then start a new Codex session and invoke `$thesis-formatting-skill` explicitly. The project-scoped installation, synthetic demo and seven Python tests have been verified in an isolated environment; automatic agent triggering has not yet been evaluated end-to-end.
+
 ## Quick start
 
 Python 3.10+ is required. The structural audit and integrity comparison work without Word. Optional MathML-to-OMML conversion requires a compatible, locally installed stylesheet; Microsoft Office's XSL is not distributed here.
