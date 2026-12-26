@@ -1,12 +1,18 @@
 # thesis-formatting-skill
 
-**Version 1.0.0 — first public release of the existing project.**
+**Version 2.0.0 (V2) — public edition; version-label and bilingual introduction update.**
 
 **Academic Word audit + evidence-aware authoring skill for researchers.**
 
 thesis-formatting-skill combines a Codex-compatible skill with a local Python CLI. It detects common structural problems in academic DOCX files: editable Office Math (OMML), residual LaTeX/plain-text math candidates, three-line tables, broken SEQ/REF fields and duplicate bookmarks, and likely caption/body font mismatches. It also provides a before/after integrity check and a research-writing checklist designed to keep claims within available evidence. It does not send documents to a server.
 
-[中文说明](README.zh-CN.md)
+## 中文项目简介
+
+**面向科研人员的 Word 论文排版、结构审计与证据约束 Skill。**
+
+本项目提供与 Codex 等支持 Skills 的 AI 工具兼容的科研工作流，以及在本地运行的 Python 命令行工具。它能检查可编辑 OMML 公式、残留数学标记、三线表、图表自动编号与交叉引用、书签及容易出错的字体边界，并通过修改前后对比保护文稿内容。配合投稿前证据与主张核查、图源和版本管理等工作流程，可帮助科研人员减少文档结构错误。审计脚本以只读方式运行，不上传文档；不保证数学正确性、实验有效性或期刊录用。
+
+[完整中文使用说明](README.zh-CN.md)
 
 ## Quick start
 

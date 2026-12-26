@@ -23,3 +23,8 @@ All dates below describe verified development milestones, not historic version r
 - Add general submission preflight: version and source identity, evidence/claim boundaries, supplementary consistency, original figure resolution and visual QA.
 - No authentic manuscript, institutional template, research dataset or private history included.
 - MIT license for this public edition.
+
+## 2.0.0 — version label and documentation update (2026-12-26)
+- Adopt the V2 release label requested by the maintainer, retaining the existing v1.0.0 tag for history.
+- Put the English and Chinese project introductions together on the repository's main README.
+- No change to the auditing algorithms, CLI compatibility or test fixtures compared with v1.0.0.
