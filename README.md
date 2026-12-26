@@ -1,2 +1,72 @@
-# thesis-formatting-skill-oss
-Academic Word formatting and integrity audits: reusable skill, OMML math, cross-references, DOCX checks, and reproducible tests.
+# thesis-formatting-skill
+
+**Version 1.0.0 — first public release of the existing project.**
+
+**Academic Word audit + evidence-aware authoring skill for researchers.**
+
+thesis-formatting-skill combines a Codex-compatible skill with a local Python CLI. It detects common structural problems in academic DOCX files: editable Office Math (OMML), residual LaTeX/plain-text math candidates, three-line tables, broken SEQ/REF fields and duplicate bookmarks, and likely caption/body font mismatches. It also provides a before/after integrity check and a research-writing checklist designed to keep claims within available evidence. It does not send documents to a server.
+
+[中文说明](README.zh-CN.md)
+
+## Quick start
+
+Python 3.10+ is required. The structural audit and integrity comparison work without Word. Optional MathML-to-OMML conversion requires a compatible, locally installed stylesheet; Microsoft Office's XSL is not distributed here.
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -B scripts/audit_academic_docx.py manuscript.docx --json
+python -B scripts/audit_academic_docx.py manuscript.docx --strict
+python -B scripts/compare_docx.py manuscript.docx revised.docx
+```
+
+Use `--strict --allow-no-math` for a document that intentionally has no equations. Strict defaults are intended for an equation-heavy, chapter-numbered Chinese academic manuscript; official institution or journal requirements always override them. The scripts are read-only. Exit code 0 means no selected errors, 1 means findings/errors, and 2 means invalid arguments or an unavailable input (the compare CLI uses 2 for an unreadable package). JSON reports may contain local paths and excerpts: keep them private unless redacted.
+
+### Agent skill
+
+Use the repository as a skill folder according to your agent's current installation instructions (for Codex, a local skill directory named `thesis-formatting-skill` can contain this `SKILL.md`, `scripts/`, `references/`, and `agents/`). Then ask:
+
+> Use $thesis-formatting-skill to audit a copy of this manuscript. Preserve the original, follow the official format rules, identify structural findings, and do not alter research claims or regenerate missing citations.
+
+The skill can guide Word edits when an editor is available. The CLI audits rather than automatically rewriting a document. No particular agent subscription or API key is required to run the local scripts.
+
+### Synthetic demo and tests
+
+```bash
+python -B examples/make_demo.py demo.docx
+python -B scripts/audit_academic_docx.py demo.docx --strict
+python -B -m unittest discover -s tests -v
+```
+
+Generate examples locally to avoid shipping authentic manuscripts or third-party templates. The optional Office conversion check is:
+
+```bash
+python -B scripts/omml_helpers.py --self-test
+```
+
+## What is checked
+
+- Document XML: Math objects; heuristic residual markup and math candidates.
+- Field instructions, including split field runs and simple fields; REF targets and duplicate bookmark names.
+- Three-line table borders, shading, header repeat, and grid.
+- Caption/body style boundaries and visible figure-reference font sizes (heuristic).
+- Before/after integrity: ordered visible text nodes, semantic math XML, field instructions, bookmarks, and media/embedding payload hashes (a strict comparison; can flag benign transformations).
+- Separate workflow guidance for research evidence mapping, versioned revisions, and final layout checks.
+
+## What is not checked
+
+thesis-formatting-skill cannot prove mathematical correctness, validate experimental results, guarantee journal acceptance, resolve every inherited style, prove citation accuracy, or certify page layout. The structural checks use selected DOCX parts and heuristics. The integrity comparison is not a comprehensive semantic or visual equivalence proof; comments, notes, revisions and layout deserve independent review. Open and repaginate the final copy in Word (or a compatible renderer), inspect figures, tables, citations and equations page-by-page, and disclose unavailable checks. Do not run on untrusted oversized documents without appropriate isolation.
+
+## Contributions
+
+Report reproducible issues using synthetic fixtures only; never include manuscripts, credentials, personal data or institutional templates. Include OS, Python version, command, expected/actual behavior. Changes should add a regression test where applicable. See [CONTRIBUTING](CONTRIBUTING.md).
+
+## Project history
+
+This project continues the existing academic Word workflow developed in July 2026. Earlier internal iterations were not assigned verified formal version numbers. See [CHANGELOG](CHANGELOG.md) for dated milestones. Only generic components are included in the independent public edition.
+
+## License
+
+[MIT](LICENSE). Third-party dependencies remain under their respective licenses; no Microsoft stylesheet or authentic institutional template is bundled.

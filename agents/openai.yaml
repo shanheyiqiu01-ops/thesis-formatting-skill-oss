@@ -1,0 +1,4 @@
+interface:
+  display_name: "thesis-formatting-skill 学术论文审计"
+  short_description: "构建并核验含OMML公式、三线表和自动交叉引用的中文学术论文"
+  default_prompt: "Use $thesis-formatting-skill to draft or revise this Chinese academic manuscript, preserve evidence boundaries, insert real OMML math, use uncolored three-line tables, and verify Word fields and pagination."
